@@ -13751,6 +13751,40 @@ paths:
         - OAuth2AuthenticationCodeFlow: []
         - ManualAuth: []
       parameters: []
+  /c/{company_id}/info/api_usage:
+    parameters:
+      - $ref: '#/components/parameters/company_id'
+    get:
+      summary: Get Api Usage
+      tags:
+        - Info
+      responses:
+        '200':
+          $ref: '#/components/responses/GetApiUsageResponse'
+        '400':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '401':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '403':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '404':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '405':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '409':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '422':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '429':
+          $ref: '#/components/responses/ApiErrorResponse'
+        '500':
+          $ref: '#/components/responses/ApiErrorResponse'
+      operationId: getApiUsage
+      description: Gets the current long-term quota usage (hourly and monthly) of the company-app pair used to perform the request. Each call consumes one request from the quota, and the returned usage already includes it. If a long-term limit is reached, the request is rejected with a 403 Forbidden response.
+      security:
+        - OAuth2AuthenticationCodeFlow: []
+        - ManualAuth: []
+      parameters: []
   /c/{company_id}/settings/payment_methods:
     parameters:
       - $ref: '#/components/parameters/company_id'
@@ -38137,6 +38171,112 @@ components:
                   - Documenti per detrazioni
                   - Estratti conto bancari
                   - Estratti conto carte di credito
+      headers:
+        RateLimit-HourlyRemaining:
+          $ref: '#/components/headers/RateLimitHourlyRemaining'
+        RateLimit-HourlyLimit:
+          $ref: '#/components/headers/RateLimitHourlyLimit'
+        RateLimit-MonthlyRemaining:
+          $ref: '#/components/headers/RateLimitMonthlyRemaining'
+        RateLimit-MonthlyLimit:
+          $ref: '#/components/headers/RateLimitMonthlyLimit'
+    GetApiUsageResponse:
+      description: Api usage.
+      content:
+        application/json:
+          schema:
+            title: GetApiUsageResponse
+            type: object
+            properties:
+              data:
+                title: ApiUsage
+                type: object
+                description: Long-term quota usage of the company-app pair used to perform the request.
+                properties:
+                  app_id:
+                    type: integer
+                    description: Id of the app the quotas refer to; null for private apps, whose quotas are shared by all the private apps of the company.
+                    nullable: true
+                    example: 123
+                  hourly:
+                    title: ApiUsageWindow
+                    type: object
+                    description: Usage of a single long-term quota window (hourly or monthly).
+                    properties:
+                      default_limit:
+                        type: integer
+                        description: Standard limit of the window.
+                        example: 1000
+                      limit:
+                        type: integer
+                        description: Limit currently applied to the window; it is the custom limit when one is set, the default limit otherwise.
+                        example: 1000
+                      custom_limit:
+                        type: integer
+                        description: Custom limit granted for the window; null if no custom limit is set.
+                        nullable: true
+                        example: null
+                      usage:
+                        type: integer
+                        description: Number of requests already consumed in the current window, including the current request.
+                        example: 160
+                      remaining:
+                        type: integer
+                        description: Number of requests still available in the current window.
+                        example: 840
+                      date:
+                        type: string
+                        description: Start of the current window (Y-m-d H:i:s for the hourly window, Y-m-d for the monthly window).
+                        example: '2026-10-13 15:00:00'
+                  monthly:
+                    title: ApiUsageWindow
+                    type: object
+                    description: Usage of a single long-term quota window (hourly or monthly).
+                    properties:
+                      default_limit:
+                        type: integer
+                        description: Standard limit of the window.
+                        example: 1000
+                      limit:
+                        type: integer
+                        description: Limit currently applied to the window; it is the custom limit when one is set, the default limit otherwise.
+                        example: 1000
+                      custom_limit:
+                        type: integer
+                        description: Custom limit granted for the window; null if no custom limit is set.
+                        nullable: true
+                        example: null
+                      usage:
+                        type: integer
+                        description: Number of requests already consumed in the current window, including the current request.
+                        example: 160
+                      remaining:
+                        type: integer
+                        description: Number of requests still available in the current window.
+                        example: 840
+                      date:
+                        type: string
+                        description: Start of the current window (Y-m-d H:i:s for the hourly window, Y-m-d for the monthly window).
+                        example: '2026-10-13 15:00:00'
+          examples:
+            example-1:
+              value:
+                data:
+                  app_id: 123
+                  hourly:
+                    default_limit: 1000
+                    limit: 1000
+                    custom_limit: null
+                    usage: 160
+                    remaining: 840
+                    date: '2026-10-13 15:00:00'
+                  monthly:
+                    default_limit: 40000
+                    limit: 40000
+                    custom_limit: null
+                    usage: 12570
+                    remaining: 27430
+                    date: '2026-10-01'
       headers:
         RateLimit-HourlyRemaining:
           $ref: '#/components/headers/RateLimitHourlyRemaining'
