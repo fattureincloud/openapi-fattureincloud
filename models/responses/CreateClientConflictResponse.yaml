@@ -1,0 +1,23 @@
+title: CreateClientConflictResponse
+type: object
+description: >-
+  Returned with HTTP 409 when the client to create matches an existing client
+  (same code, VAT number, tax code or name). The ID of the existing client is
+  returned in extra.existing_client_id.
+properties:
+  error:
+    type: object
+    nullable: true
+    properties:
+      message:
+        type: string
+        nullable: true
+        description: Explanation of the duplicate client conflict.
+  extra:
+    type: object
+    nullable: true
+    properties:
+      existing_client_id:
+        type: integer
+        nullable: true
+        description: ID of the existing client that caused the conflict.
