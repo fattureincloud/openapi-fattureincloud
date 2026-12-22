@@ -230,7 +230,7 @@ paths:
         '405':
           $ref: '#/components/responses/ApiErrorResponse'
         '409':
-          $ref: '#/components/responses/ApiErrorResponse'
+          $ref: '#/components/responses/CreateClientConflictResponse'
         '422':
           $ref: '#/components/responses/ApiErrorResponse'
         '429':
@@ -9119,6 +9119,22 @@ components:
           $ref: '#/components/headers/RateLimitMonthlyRemaining'
         RateLimit-MonthlyLimit:
           $ref: '#/components/headers/RateLimitMonthlyLimit'
+    CreateClientConflictResponse:
+      description: A client with the same data already exists
+      content:
+        application/json:
+          schema:
+            $ref: ./models/responses/CreateClientConflictResponse.yaml
+          examples:
+            client_already_exists:
+              value:
+                error:
+                  message: Esiste già un cliente con la stessa denominazione. Per proseguire è necessario che almeno uno tra codice cliente, partita IVA e codice fiscale differisca.
+                extra:
+                  alert:
+                    message: Esiste già un cliente con la stessa denominazione. Per proseguire è necessario che almeno uno tra codice cliente, partita IVA e codice fiscale differisca.
+                    type: error
+                  existing_client_id: 115623105
     VerifyEInvoiceXmlErrorResponse:
       description: Example response
       content:
