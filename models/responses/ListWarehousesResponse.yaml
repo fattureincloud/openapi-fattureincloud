@@ -1,9 +1,0 @@
-title: ListWarehousesResponse
-type: object
-properties:
-  data:
-    type: array
-    items:
-      $ref: ../schemas/Warehouse.yaml
-    nullable: true
-description: ''

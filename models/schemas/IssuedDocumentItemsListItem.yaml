@@ -71,16 +71,7 @@ properties:
   stock:
     type: boolean
     nullable: true
-    description: >-
-      Issued document item move stock. Used only by companies on the legacy
-      warehouse: with the new warehouse every item linked to a
-      warehouse-managed product moves the warehouse and this field is ignored.
-  warehouse_id:
-    type: string
-    nullable: true
-    description: >-
-      Issued document item warehouse id. Used only by companies on the new
-      multi-warehouse; see the list of warehouses.
+    description: Issued document item move stock
   ei_raw:
     type: object
     description: Issued document advanced raw attributes for e-invoices

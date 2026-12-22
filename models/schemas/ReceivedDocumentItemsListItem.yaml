@@ -37,18 +37,8 @@ properties:
     $ref: ./VatType.yaml
   stock:
     type: number
-    description: >-
-      Received document item move stock. With the legacy warehouse it decides
-      whether this item moves the stock. With the new warehouse it is used
-      only when items_with_stock_enabled is not set: the document moves the
-      warehouse if at least one item has product_id and stock set.
+    description: Received document item product number of items in stock
     nullable: true
-  warehouse_id:
-    type: string
-    nullable: true
-    description: >-
-      Received document item warehouse id. Used only by companies on the new
-      multi-warehouse; see the list of warehouses.
   deductibility_vat_percentage:
     type: number
     description: Received document item deductibility vat percentage

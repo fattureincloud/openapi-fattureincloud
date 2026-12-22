@@ -34,7 +34,6 @@ tags:
   - name: Suppliers
   - name: Taxes
   - name: User
-  - name: Warehouses
 paths:
   /user/info:
     get:
@@ -941,42 +940,6 @@ paths:
       parameters: []
       tags:
         - Products
-  /c/{company_id}/warehouses:
-    parameters:
-      - $ref: '#/components/parameters/company_id'
-    get:
-      summary: List Warehouses
-      tags:
-        - Warehouses
-      responses:
-        '200':
-          $ref: '#/components/responses/ListWarehousesResponse'
-        '400':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '401':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '403':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '404':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '405':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '409':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '422':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '429':
-          $ref: '#/components/responses/ApiErrorResponse'
-        '500':
-          $ref: '#/components/responses/ApiErrorResponse'
-      operationId: listWarehouses
-      description: >-
-        Lists the warehouses of the company, including the archived ones.
-        Available only for companies on the new warehouse: for the other
-        companies it returns 409.
-      security:
-        - OAuth2AuthenticationCodeFlow:
-            - stock:r
   /c/{company_id}/issued_documents:
     parameters:
       - $ref: '#/components/parameters/company_id'
@@ -11613,33 +11576,6 @@ components:
                     iban: IT17A1234563200000003498936
                     sia: IN234
                     virtual: false
-      headers:
-        RateLimit-HourlyRemaining:
-          $ref: '#/components/headers/RateLimitHourlyRemaining'
-        RateLimit-HourlyLimit:
-          $ref: '#/components/headers/RateLimitHourlyLimit'
-        RateLimit-MonthlyRemaining:
-          $ref: '#/components/headers/RateLimitMonthlyRemaining'
-        RateLimit-MonthlyLimit:
-          $ref: '#/components/headers/RateLimitMonthlyLimit'
-    ListWarehousesResponse:
-      description: Warehouses list.
-      content:
-        application/json:
-          schema:
-            $ref: ./models/responses/ListWarehousesResponse.yaml
-          examples:
-            example-1:
-              value:
-                data:
-                  - id: 123e4567-e89b-12d3-a456-426614174003
-                    name: Main Warehouse
-                    is_primary: true
-                    is_archived: false
-                  - id: 123e4567-e89b-12d3-a456-426614174004
-                    name: Milan Shop
-                    is_primary: false
-                    is_archived: false
       headers:
         RateLimit-HourlyRemaining:
           $ref: '#/components/headers/RateLimitHourlyRemaining'

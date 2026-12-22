@@ -129,17 +129,6 @@ properties:
 
       Received document attachment token returned by POST
       /received_documents/attachment
-  items_with_stock_enabled:
-    type: boolean
-    nullable: true
-    description: >-
-      [Write Only]
-
-      Used only by companies on the new warehouse: if true all the items
-      linked to a warehouse-managed product move the warehouse, if false none
-      of them does. If not set, the document moves the warehouse when at least
-      one item has product_id and stock set.
-    writeOnly: true
   locked:
     type: boolean
     nullable: true
