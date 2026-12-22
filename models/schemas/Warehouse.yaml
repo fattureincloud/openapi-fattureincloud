@@ -1,0 +1,23 @@
+title: Warehouse
+type: object
+properties:
+  id:
+    type: string
+    description: Warehouse id
+    example: 123e4567-e89b-12d3-a456-426614174003
+    nullable: true
+  name:
+    type: string
+    description: Warehouse name
+    example: Main Warehouse
+    nullable: true
+  is_primary:
+    type: boolean
+    description: Whether this is the primary warehouse of the company
+    example: true
+    nullable: true
+  is_archived:
+    type: boolean
+    description: Whether the warehouse is archived
+    example: false
+    nullable: true
