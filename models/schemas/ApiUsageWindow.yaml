@@ -1,0 +1,29 @@
+title: ApiUsageWindow
+type: object
+description: Usage of a single long-term quota window (hourly or monthly).
+properties:
+  default_limit:
+    type: integer
+    description: Standard limit of the window.
+    example: 1000
+  limit:
+    type: integer
+    description: Limit currently applied to the window; it is the custom limit when one is set, the default limit otherwise.
+    example: 1000
+  custom_limit:
+    type: integer
+    description: Custom limit granted for the window; null if no custom limit is set.
+    nullable: true
+    example: null
+  usage:
+    type: integer
+    description: Number of requests already consumed in the current window, including the current request.
+    example: 160
+  remaining:
+    type: integer
+    description: Number of requests still available in the current window.
+    example: 840
+  date:
+    type: string
+    description: Start of the current window (Y-m-d H:i:s for the hourly window, Y-m-d for the monthly window).
+    example: '2026-10-13 15:00:00'

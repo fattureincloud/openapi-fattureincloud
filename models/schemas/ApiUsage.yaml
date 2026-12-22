@@ -1,0 +1,13 @@
+title: ApiUsage
+type: object
+description: Long-term quota usage of the company-app pair used to perform the request.
+properties:
+  app_id:
+    type: integer
+    description: Id of the app the quotas refer to; null for private apps, whose quotas are shared by all the private apps of the company.
+    nullable: true
+    example: 123
+  hourly:
+    $ref: ./ApiUsageWindow.yaml
+  monthly:
+    $ref: ./ApiUsageWindow.yaml

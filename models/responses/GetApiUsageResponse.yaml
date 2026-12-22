@@ -1,0 +1,5 @@
+title: GetApiUsageResponse
+type: object
+properties:
+  data:
+    $ref: ../schemas/ApiUsage.yaml
